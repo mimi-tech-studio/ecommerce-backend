@@ -1,0 +1,134 @@
+# 开发环境配置
+# 适用于本地开发和测试
+
+spring:
+  # 开发环境数据源
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce_dev?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: dev_user
+    password: dev_password
+  
+  # 开发环境JPA配置
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+  
+  # 开发环境Redis
+  redis:
+    host: localhost
+    port: 6379
+    database: 1  # 使用不同的数据库避免冲突
+  
+  # 开发工具配置
+  devtools:
+    livereload:
+      enabled: true
+    restart:
+      enabled: true
+      additional-exclude: static/**,public/**
+
+# 开发环境服务器配置
+server:
+  port: 8081  # 开发环境使用不同端口
+  error:
+    include-stacktrace: always  # 开发环境显示堆栈信息
+
+# 开发环境日志配置
+logging:
+  level:
+    com.mimitech.ecommerce: DEBUG
+    org.springframework: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID}){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+
+# 开发环境Swagger配置
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    try-it-out-enabled: true
+    filter: true
+  api-docs:
+    enabled: true
+
+# 开发环境缓存配置
+cache:
+  redis:
+    time-to-live: 600000  # 10分钟，方便测试
+
+# 开发环境业务配置
+app:
+  # 开发环境JWT配置（使用较短的过期时间）
+  jwt:
+    expiration: 3600000  # 1小时
+    refresh-expiration: 86400000  # 24小时
+  
+  # 开发环境安全配置（宽松）
+  security:
+    max-login-attempts: 10
+    lock-time-minutes: 5
+  
+  # 开发环境业务配置
+  business:
+    order:
+      auto-cancel-minutes: 5  # 开发环境快速取消
+      auto-confirm-days: 1
+    product:
+      max-images: 3
+    cart:
+      max-items: 20
+  
+  # 开发环境文件存储
+  storage:
+    local:
+      path: ./uploads-dev
+
+# 开发环境特性开关
+features:
+  email-verification: false  # 开发环境关闭邮箱验证
+  sms-verification: false    # 开发环境关闭短信验证
+  payment-gateway: mock      # 开发环境使用模拟支付
+  captcha-enabled: false     # 开发环境关闭验证码
+  rate-limiting: false       # 开发环境关闭限流
+
+# 开发环境监控配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'  # 开发环境暴露所有端点
+  endpoint:
+    health:
+      show-details: always  # 开发环境显示健康详情
+  metrics:
+    export:
+      simple:
+        enabled: true
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+# 开发环境测试数据
+test-data:
+  enabled: true
+  users:
+    - username: admin
+      password: admin123
+      email: admin@example.com
+      role: ADMIN
+    - username: user1
+      password: user123
+      email: user1@example.com
+      role: USER
+    - username: user2
+      password: user123
+      email: user2@example.com
+      role: USER
+  products:
+    count: 20
+    categories: ["电子产品", "服装鞋帽", "家居用品", "图书音像", "食品饮料"]
